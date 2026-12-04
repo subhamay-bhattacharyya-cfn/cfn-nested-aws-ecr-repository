@@ -168,8 +168,8 @@ Resources:
     Properties:
       RepositoryName: !If
         - HasCiSuffix
-        - !Sub '${ProjectName}-${RepositoryBaseName}-${AWS::AccountId}-${Environment}-${AWS::Region}-${CiSuffix}'
-        - !Sub '${ProjectName}-${RepositoryBaseName}-${AWS::AccountId}-${Environment}-${AWS::Region}'
+        - !Sub '${ProjectName}-${RepositoryBaseName}-${Environment}-${AWS::Region}-${CiSuffix}'
+        - !Sub '${ProjectName}-${RepositoryBaseName}-${Environment}-${AWS::Region}'
       ImageTagMutability: !Ref ImageTagMutability
       ImageScanningConfiguration:
         ScanOnPush: !Ref ScanOnPush
@@ -242,5 +242,3 @@ Outputs:
   RepositoryUri:
     Description: URI used for docker push and pull.
     Value: !GetAtt EcrRepository.RepositoryUri
-    Export:
-      Name: !Sub "${AWS::StackName}-RepositoryUri"
